@@ -1,9 +1,9 @@
 # WhereLikeIn():
-## How to make your own whereLikeIn macro to use across your app since Laravel (currently) doesn't have one.
-If you want a whereLikeIn function you can use like Laravel's whereIn() or whereLike() put together, don't stress! This is where your search stops.
+## How to make your own macro
+If you want a whereLikeIn function you can use across your app like Laravel's whereIn() or whereLike() if they got together and made something like a perfect little mix of efficiency, don't stress! You can do this!
 
 ### Creating your new whereLikeIn() macro
-First, you'll need to add something like this in the boot method of one of your **registered** service providers, such as AppServiceProvider.php.
+First, you'll need to add something like this in the boot method of one of your **registered** service providers, such as AppServiceProvider.php. 
 
 ```bash
 // Macro to search single/multiple columns with single/multiple search terms
@@ -32,22 +32,22 @@ Here's an example of how to use your new macro. Here I'm using it to sort throug
      */
     public function scopeHasKeywordsLike(Builder $builder, string $keywords)
     {
-        //Separate words in the string into array
+        // Separate the keywords into array
         $wordArray = explode(" ", $keywords);
 
-        //Append % % to each word to search anywhere in the string
+        // Append % % to each word to search anywhere in the string
         $likeWords = array_map(function ($word) {
             return '%' . $word . '%';
         }, $wordArray);
 
-        //Return builder that is checking name/description like all the keywords
+        // Return builder that is checking name/description like all the keywords
         return $builder->whereLikeIn(['name', 'description'], $likeWords);
     }
 ```
 
 ### Examples
 Now that we have our new **whereLikeIn** macro in place, here's what it looks like in action.
-Let's say that we pass it a couple of search terms like "Hex screw". That gives me results like this:
+Let's say that we pass it a couple of search terms like `Hex screw`. These are the names/descriptions of the products returned:
 ```json
 {
     {
@@ -80,7 +80,7 @@ Let's say that we pass it a couple of search terms like "Hex screw". That gives 
         },
 }
 ```
-Then I remember that I actually want to search for stainless only, so I change my search keywords to "stainless hex screw". Which gives me these more refined results:
+Then I remember that I actually want to search for `stainless` only, so I change my search keywords to `stainless hex screw`. Which filters out the chaff and gives me just the products with these names/descriptions:
 ```json
 {
     {
@@ -101,7 +101,7 @@ Then I remember that I actually want to search for stainless only, so I change m
     },
 }
 ```
-Aaah, yes. That's better. There we go. Enjoy!
+Aaah, yes. That's better. And that's how it's done! Enjoy your new whereLikeIn macro!
 
 
 ### TLDR;
