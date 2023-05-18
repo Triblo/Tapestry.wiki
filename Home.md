@@ -22,13 +22,13 @@ Builder::macro('whereLikeIn', function ($columns, $searchTerms) {
 ```
 
 ### Using your new whereLikeIn() macro
-Here's an example of how to use your new macro. Here I'm using it to sort through both the "name" and "description" columns of a product model using multiple search terms.
+Here's an example of how to use your new macro. Here I'm using it in a local scope to sort through both the "name" and "description" columns of a product model using multiple search terms.
 
 ```bash
     /**
      * Filter products by name/description keywords
      *
-     * @return Builder
+     * @return Illuminate/Database/Eloquent/Builder
      */
     public function scopeHasKeywordsLike(Builder $builder, string $keywords)
     {
@@ -105,4 +105,4 @@ Aaah, yes. That's better. And that's how it's done! Enjoy your new whereLikeIn m
 
 
 ### TLDR;
-Create a macro that loops through columns and search term strings on an Eloquent Query Builder, and put it in a registered service provider.
+Create a macro that loops through columns and search term strings on a Database Eloquent Builder, and put it in a registered service provider.
