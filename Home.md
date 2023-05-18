@@ -1,13 +1,9 @@
-
 # WhereLikeIn():
 ## How to make your own whereLikeIn macro to use across your app since Laravel (currently) doesn't have one.
+If you want a whereLikeIn function you can use like Laravel's whereIn() or whereLike() put together, don't stress! This is where your search stops.
 
-### TLDR;
-Create a macro that loops through columns, then search term strings and put it in a registered service provider.
-
-### Explaination: Creating your new whereLikeIn() macro
-If you want a whereLikeIn function you can use in any Eloquent Query Builder like Laravel's whereIn() or whereLike(), don't stress!
-You'll need to add something like this in the boot method of one of your *registered* service providers, such as AppServiceProvider.php.
+### Creating your new whereLikeIn() macro
+First, you'll need to add something like this in the boot method of one of your **registered** service providers, such as AppServiceProvider.php.
 
 ```bash
 // Macro to search single/multiple columns with single/multiple search terms
@@ -24,10 +20,9 @@ Builder::macro('whereLikeIn', function ($columns, $searchTerms) {
     return $this;
 });
 ```
-Then anywhere you're using Builder, you can use it!
 
-### Examples: Using your new whereLikeIn() macro
-Here's an example of how I'm using it in a keywords search, in both the "name" and "description" columns of a product model.
+### Using your new whereLikeIn() macro
+Here's an example of how to use your new macro. Here I'm using it to sort through both the "name" and "description" columns of a product model using multiple search terms.
 
 ```bash
     /**
@@ -49,3 +44,65 @@ Here's an example of how I'm using it in a keywords search, in both the "name" a
         return $builder->whereLikeIn(['name', 'description'], $likeWords);
     }
 ```
+
+### Examples
+Now that we have our new **whereLikeIn** macro in place, here's what it looks like in action.
+Let's say that we pass it a couple of search terms like "Hex screw". That gives me results like this:
+```json
+{
+    {
+          "name": "9405 Box Newel Kit",
+          "description": "9405 4 3\/4\" Box Newel Mounting Kit, 7\" tall x 3 1\/8\" square (P\/N 388590), includes 3\/8\"-7 x 8\" Grade A Zinc Finish Hex Head Lag Screw (P\/N 157947) and 3\/8\" Flat Washer (P\/N 251677)"
+        },
+        {
+          "name": "3\/8\"-7 x 8\" Grade A Zinc Finish Hex Head Lag Screw",
+          "description": ""
+        },
+        {
+          "name": "5\/16\"-18 x 5\/8\" Grade 18-8 Stainless Steel Hex Cap Screw",
+          "description": null
+        },
+        {
+          "name": "3\/8\"-7 x 6\" Grade 18-8 Stainless Steel Hex Head Lag Screw",
+          "description": null
+        },
+        {
+          "name": "5\/16\"-18 x 1\" Hex Drive Set Screw",
+          "description": "5\/16\"-18 x 1\" Hex Drive Cup Point Grade 316 Stainless Steel Socket Set Screw"
+        },
+        {
+          "name": "3\/8\"-7 x 4\" Hex Head Lag Screw 18-8 Stainless",
+          "description": "3\/8\"-7 x 4\" Hex Head Lag Screw 18-8 Stainless"
+        },
+        {
+          "name": "1\/2\"-6 x 2\" Zinc Finish HHLS",
+          "description": "1\/2\"-6 x 2\" Grade A Zinc Finish Hex Lag Screw"
+        },
+}
+```
+Then I remember that I actually want to search for stainless only, so I change my search keywords to "stainless hex screw". Which gives me these more refined results:
+```json
+{
+    {
+        "name": "5\/16\"-18 x 5\/8\" Grade 18-8 Stainless Steel Hex Cap Screw",
+        "description": null
+    },
+    {
+        "name": "3\/8\"-7 x 6\" Grade 18-8 Stainless Steel Hex Head Lag Screw",
+        "description": null
+    },
+    {
+        "name": "5\/16\"-18 x 1\" Hex Drive Set Screw",
+        "description": "5\/16\"-18 x 1\" Hex Drive Cup Point Grade 316 Stainless Steel Socket Set Screw"
+    },
+    {
+        "name": "3\/8\"-7 x 4\" Hex Head Lag Screw 18-8 Stainless",
+        "description": "3\/8\"-7 x 4\" Hex Head Lag Screw 18-8 Stainless"
+    },
+}
+```
+Aaah, yes. That's better. There we go. Enjoy!
+
+
+### TLDR;
+Create a macro that loops through columns and search term strings on an Eloquent Query Builder, and put it in a registered service provider.
