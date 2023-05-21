@@ -1,7 +1,7 @@
 # WhereLikeIn() Helper:
 If you've ever wished you could utilize the efficiency and effectiveness of a SQL `where` `in` mixed together with a `where` `like`, and you use Laravel, you've come to the right place!
 
-In this post, I'm going to show you how to quickly and effectively build your own `whereLikeIn()` macro with Laravel. This new macro will allow you to use your whereLikeIn across your project as if it existed within Laravel's core framework.
+In this post, I'm going to show you how to quickly and effectively build your own `whereLikeIn()` macro with Laravel. This new macro will be accessible across your project as if it existed within Laravel's core framework.
 
 (For those of you not utilizing Laravel, you may be able to extract some key concepts used here and apply to your own project, but proceed at your own risk!)
 
