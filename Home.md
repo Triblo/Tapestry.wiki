@@ -7,7 +7,7 @@ In this post, I'm going to show you how to quickly and effectively build your ow
 
 ## Searching Across Multiple Columns
 
-So I working on a new search page for Products, looking at a new feature request that included a "keywords" search. My customers were wanting something that would allow a user to search "name" and "description" columns using any number of words. What I wanted was something like Laravel's query builder `whereIn()`, which is great for searching through a table for matching ids or something similar, but is absolutely useless if you need to compare strings. 
+I was working on a new search page for Products, looking at a new feature request that included a "keywords" search. My customers were wanting something that would allow a user to search "name" and "description" columns using any number of words. What I wanted was something like Laravel's query builder `whereIn()`, which is great for searching through a table for matching ids or something similar, but is absolutely useless if you need to compare strings. 
 
 I knew I could create a decent (if lengthy) function to split out the search terms and loop through both columns to try and find matching words. However, I realized that this was maybe the first amongst many requests for a similar search feature, and wanted something that would be easily accessible across the entire project.
 
